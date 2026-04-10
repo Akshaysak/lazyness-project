@@ -6,7 +6,13 @@ import { GoogleGenAI, Type } from "@google/genai";
  * Provides AI-powered task analysis, breakdown, and "lazy strategy" generation.
  */
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.warn("GEMINI_API_KEY is missing. Please set it in your environment variables.");
+}
+
+const ai = new GoogleGenAI({ apiKey: apiKey || "" });
 
 /**
  * Breaks a high-level task into small, manageable subtasks and provides a lazy strategy.
